@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const P=JSON.parse(require('fs').readFileSync('P.json'));const F=process.argv.slice(2);
+const Q=P.filter(p=>!F.length||F.some(f=>p[0].startsWith(f)));const w=async()=>{const g=await b.newPage({viewport:{width:1080,height:1920}});while(Q.length){const [n,h]=Q.shift();await g.setContent(h,{waitUntil:'networkidle'});await g.evaluate(()=>document.fonts.ready);
+const o=await g.evaluate(()=>{const x=document.querySelector('.x');if(!x)return'';const r=[...x.children].map(e=>e.getBoundingClientRect());let R=document.createRange();R.selectNodeContents(x);const q=R.getBoundingClientRect();return [Math.round(q.top),Math.round(q.bottom),Math.round(q.right)].join(' ')});
+await g.screenshot({path:'lay/'+n+'.png',omitBackground:true});console.log(n,o)}};await Promise.all([w(),w(),w(),w()]);await b.close()})()
